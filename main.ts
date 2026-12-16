@@ -25,6 +25,9 @@ for (const item of bounties) {
   if (typeof item !== "string" || !item.startsWith("https://make.fun/bounty/")) {
     throw new Error("each bounty must be a https://make.fun/bounty/<slug> address");
   }
+  if (item.includes("REPLACE")) {
+    throw new Error("BOUNTY.json still holds a placeholder slug");
+  }
 }
 
 mkdirSync(outputDir, { recursive: true });
